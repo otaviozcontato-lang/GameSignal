@@ -1,5 +1,25 @@
-# Um canal por linha, com o @ ou o link. Linhas com # são ignoradas.
-# Troque os exemplos abaixo e apague o # do começo.
-# meu: @seucanal
-# fonte: @canalquevocegosta
-# fonte: https://www.youtube.com/@outrocanal
+# Um canal por linha: @, link do canal ou link de um vídeo dele. Linhas com # são ignoradas.
+meu: https://www.youtube.com/@O_TavioZ
+
+fonte: https://www.youtube.com/channel/UCchiGNf6U_TZPE15Lq3nSag
+# Porão do OrdJogos
+fonte: https://www.youtube.com/@KromerOficial
+fonte: https://www.youtube.com/channel/UCD1Jbc9bLLZKuav7Z7dUSxA
+# Zertec
+
+# Abaixo, o link é de um vídeo; o coletor pega o canal de quem publicou
+# Creative Games
+fonte: https://www.youtube.com/watch?v=4YrP8yJIrXk
+# nielhell
+fonte: https://www.youtube.com/watch?v=2EQV0LscIBQ
+# BillyWhat
+fonte: https://www.youtube.com/watch?v=xH9bVF_w6as
+# redraro
+fonte: https://www.youtube.com/watch?v=UEmXzbaUmrc
+# PR1NCl
+fonte: https://www.youtube.com/watch?v=uX2iCgaons0
+# Rig
+fonte: https://www.youtube.com/watch?v=YqR9ZM-aC3M
+
+# Mike8: não encontrei. Cole o link de um vídeo dele aqui e apague o #
+ fonte: https://youtu.be/LaBgHULWI3o
