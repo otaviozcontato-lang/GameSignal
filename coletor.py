@@ -26,7 +26,7 @@ def lotes(l, n=50):
 
 def segundos(d):
     m = re.match(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", d or "")
-    a, b, c, e = (int(x or 0) for x in m.groups())
+    a, b, c, e = (int(x or 0) for x in m.groups()) if m else (0, 0, 0, 0)
     return a*86400 + b*3600 + c*60 + e
 
 def videos(ids):
