@@ -49,6 +49,14 @@ except FileNotFoundError:
     pass
 
 def do_canal(ref, n=30):
+    v = re.search(r"(?:v=|youtu\.be/)([\w-]{11})", ref)
+    if v:  # link de um vídeo: usa o canal que publicou
+        it = yt("videos", part="snippet", id=v[1])
+        if not it:
+            erros.append(f"vídeo não encontrado: {ref}")
+            return []
+        print("canais.txt:", ref, "->", it[0]["snippet"]["channelTitle"])
+        ref = it[0]["snippet"]["channelId"]
     a = re.search(r"(UC[\w-]{22})", ref)
     h = re.search(r"@([^/?\s]+)", ref)
     filtro = {"id": a[1]} if a else {"forHandle": "@" + (h[1] if h else ref)}
