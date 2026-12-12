@@ -1,0 +1,32 @@
+name: Coleta diaria
+on:
+  schedule:
+    - cron: "0 9 * * *"   # 06:00 de Brasília
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency: coleta
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 coletor.py
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - run: |
+          git config user.name coletor
+          git config user.email coletor@users.noreply.github.com
+          git add data.json
+          git diff --cached --quiet || git commit -m "coleta diaria"
+          git push
+          mkdir site && cp index.html data.json site/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
