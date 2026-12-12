@@ -1,0 +1,5 @@
+# Um canal por linha, com o @ ou o link. Linhas com # são ignoradas.
+# Troque os exemplos abaixo e apague o # do começo.
+# meu: @seucanal
+# fonte: @canalquevocegosta
+# fonte: https://www.youtube.com/@outrocanal
