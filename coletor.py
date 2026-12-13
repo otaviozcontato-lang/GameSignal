@@ -83,6 +83,8 @@ for ref in meus:
 
 achados, ok = {}, 0
 desde = (AGORA - timedelta(days=45)).strftime("%Y-%m-%dT%H:%M:%SZ")
+NOVAS = ["jogos de ps2 que você esqueceu", "o que aconteceu com o jogo", "curiosidades gta san andreas", "pior versão do jogo", "jogos baseados em filmes", "personagens secretos jogos", "detalhes que você nunca viu jogo", "jogos antigos que não envelheceram"]
+CONSULTAS = [("pt", q) for q in NOVAS] + CONSULTAS
 buscas = [(l, q, "viewCount") for l, q in CONSULTAS] + [("pt", q, "relevance") for l, q in CONSULTAS if l == "pt"]
 for lang, q, ordem in buscas[:90]:
     try:
