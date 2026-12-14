@@ -152,6 +152,22 @@ if GEM:
                 erros.append(f"IA {modelo}: {e}")
         time.sleep(15)
 
+# Sucessos com mais de um ano, para "Ideias para reviver"
+antigos = []
+try:
+    ids = []
+    for q in ["o que aconteceu com o jogo", "curiosidades jogos ps2", "gta segredos história", "video game documentary", "why this game failed"]:
+        ids += [i["id"]["videoId"] for i in yt("search", part="snippet", q=q, type="video", order="viewCount", maxResults=12, videoDuration="medium",
+            publishedBefore=(AGORA - timedelta(days=365)).strftime("%Y-%m-%dT%H:%M:%SZ"))]
+    for v in videos(list(dict.fromkeys(ids))):
+        s = v["snippet"]
+        if not (GAMEPLAY.search(s["title"]) or FORA.search(s["title"] + " " + s["channelTitle"])):
+            antigos.append({"id": v["id"], "titulo": s["title"], "canal": s["channelTitle"], "ano": s["publishedAt"][:4],
+                "views": int(v["statistics"].get("viewCount", 0)), "thumb": s["thumbnails"].get("medium", {}).get("url", "")})
+except Exception as e:
+    erros.append(f"antigos: {e}")
+antigos = sorted(antigos, key=lambda v: -v["views"])[:30]
+
 lista = sorted(novo.values(), key=lambda v: (not v["fonte"], -v["outlier"]))[:800]
-json.dump({"atualizado": AGORA.isoformat(), "erros": erros[:10], "meu": meu, "videos": lista}, open("data.json", "w", encoding="utf-8"), ensure_ascii=False)
+json.dump({"atualizado": AGORA.isoformat(), "erros": erros[:10], "meu": meu, "antigos": antigos, "videos": lista}, open("data.json", "w", encoding="utf-8"), ensure_ascii=False)
 print(len(lista), "vídeos;", len(erros), "erros", erros[:5])
