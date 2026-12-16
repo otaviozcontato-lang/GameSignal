@@ -1,0 +1,3 @@
+# Um nicho por linha (o jogos já vem por padrão). Linhas com # são ignoradas.
+# culinária
+# finanças pessoais
